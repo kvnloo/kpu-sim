@@ -1,0 +1,33 @@
+{
+ "paths": {
+  "MESH:l3[0]>l3[1]": 0,
+  "MESH:l3[1]>l3[0]": 0,
+  "MESH:l3[2]>l3[3]": 0,
+  "MESH:l3[3]>l3[2]": 0,
+  "MESH:l3[0]>l3[2]": 0,
+  "MESH:l3[2]>l3[0]": 0,
+  "MESH:l3[1]>l3[3]": 0,
+  "MESH:l3[3]>l3[1]": 0,
+  "BLOCK_MOVE:l3[0]>cf[0]": 0,
+  "BLOCK_MOVE:cf[0]>l3[0]": 0,
+  "STREAM:cf[0]>cf[0]": 0,
+  "DRAIN:cf[0]>cf[0]": 0,
+  "DMA:mc[0]/dma[0]>l3[0]": 0,
+  "DMA:l3[0]>mc[0]/dma[0]": 0,
+  "BLOCK_MOVE:l3[1]>cf[1]": 0,
+  "BLOCK_MOVE:cf[1]>l3[1]": 0,
+  "STREAM:cf[1]>cf[1]": 0,
+  "DRAIN:cf[1]>cf[1]": 0,
+  "DMA:mc[1]/dma[0]>l3[1]": 0,
+  "DMA:l3[1]>mc[1]/dma[0]": 0,
+  "BLOCK_MOVE:l3[2]>cf[2]": 0,
+  "BLOCK_MOVE:cf[2]>l3[2]": 0,
+  "STREAM:cf[2]>cf[2]": 0,
+  "DRAIN:cf[2]>cf[2]": 0,
+  "DMA:mc[0]/dma[1]>l3[2]": 0,
+  "BLOCK_MOVE:l3[3]>cf[3]": 0,
+  "BLOCK_MOVE:cf[3]>l3[3]": 0,
+  "STREAM:cf[3]>cf[3]": 0,
+  "DRAIN:cf[3]>cf[3]": 0
+ }
+}

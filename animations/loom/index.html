@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>KPU · The Digital Loom</title>
+    <meta
+      name="description"
+      content="A simulated INT8 matrix multiply on a 2×2 KPU mesh, replayed in 3D from kpu-sim trace records."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="viewer.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#83edef" stroke-width="1.6" aria-hidden="true">
+            <path d="M2 11 18 3 34 11 18 19ZM2 18 18 26 34 18M2 25 18 33 34 25" />
+            <path stroke="#ffb969" d="M10 7 26 15V29M26 7 10 15V29" /></svg
+          ><b>KPU</b><em>The Digital Loom</em>
+        </div>
+        <div class="modes" role="group" aria-label="Replay focus">
+          <button data-mode="input">One tile</button><button data-mode="run">Full run</button
+          ><button data-mode="output">Writeback</button>
+        </div>
+        <button id="info">How to read</button>
+      </header>
+      <section id="stage" aria-label="Interactive 3D model of a simulated KPU">
+        <img
+          alt="Blender Cycles render of four pairs of holding and compute tiles"
+          id="still"
+          src="assets/poster.jpg"
+        />
+        <div class="stamp">DMM 2 × 2 · LOOM METAPHOR</div>
+        <div id="loading">Building the optical paths…</div>
+        <div id="pins"></div>
+        <div id="inspector" hidden>
+          <div>
+            <b id="partName"></b>
+            <p id="partInfo"></p>
+          </div>
+          <button id="dismiss" aria-label="Close selection">×</button>
+        </div>
+        <div class="hint">Drag to orbit · Scroll to zoom · Select a block</div>
+      </section>
+      <nav class="bar" aria-label="Cameras">
+        <span id="guide"></span>
+        <div class="views" role="group" aria-label="3D views">
+          <button data-view="orbit" title="Studio lighting without projected artwork">Orbit</button
+          ><button data-view="film" title="Match the original film frame">Film</button
+          ><button data-view="illustration" title="Match the original wide artwork">Art</button
+          ><button data-view="mesh">Mesh</button><button data-view="die">Package</button
+          ><button data-view="plan">Plan</button><button data-view="macro">Detail</button
+          ><button id="labels" aria-pressed="true">Labels</button>
+        </div>
+        <button
+          id="fill"
+          aria-label="Toggle theater mode"
+          title="Theater mode · Esc to return"
+          aria-pressed="false"
+        >
+          ↗
+        </button>
+      </nav>
+      <section class="dock">
+        <div class="row headline">
+          <div class="summary">
+            <h1 id="status">Reading simulator events</h1>
+            <p id="note"></p>
+          </div>
+          <div class="tick"><output id="now" for="pos">0 ns</output><span id="smallTime"></span></div>
+        </div>
+        <div class="scrub">
+          <div id="track"></div>
+          <i id="hand"></i
+          ><input type="range" min="0" max="699000" step="1" id="pos" aria-label="Replay clock" />
+        </div>
+        <div class="row controls">
+          <div class="plays">
+            <button id="play">Play</button
+            ><button id="prev" title="Previous event" aria-label="Previous event">‹</button
+            ><button id="next" title="Next event" aria-label="Next event">›</button
+            ><button id="reset" aria-label="Return to start" title="Return to start">↺</button
+            ><select id="speed" aria-label="Replay speed">
+              <option value="0.25">¼×</option>
+              <option value="0.5">½×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+          <div class="legend"><span>Stream</span><span>Transfer</span><span>Result</span></div>
+          <div class="deskCount" id="progress"></div>
+        </div>
+      </section>
+    </main>
+    <dialog id="about">
+      <div class="row">
+        <h2>Reading the loom</h2>
+        <button id="close">Close</button>
+      </div>
+      <p>
+        <strong>Drag to orbit, pinch or scroll to zoom.</strong> Select a memory or compute block to see its
+        role. Use the arrows to step to the next or previous timestamp. Space plays and pauses. Select a view
+        to reset the camera.
+      </p>
+      <p>
+        <strong>Film and Art</strong> use the original Veo frame at four seconds and the original wide artwork
+        as camera-projected surface textures. Drag either model to see depth. As the camera moves away, studio
+        materials replace the projection. <strong>Orbit</strong> shows the geometry alone. Looking straight
+        into the model is not a new independent render of every detail. Text and lights in the original art
+        are decorative.
+      </p>
+      <p>
+        <strong>Simulation vs. illustration.</strong> Six optical feeds and the small squares are visual
+        groupings, not physical counts. Only the moving trace markers and completion flashes represent the
+        replay. Select <strong>Mesh</strong> for the simulated four-node topology at the same instant. The
+        arrow in the camera bar expands the view.
+      </p>
+      <p>
+        <strong>One tile</strong> follows A[0,0] as a copy travels east. Its two streamers start 160 ns apart.
+        <strong>Full run</strong> replays all recorded transfers for a 128 × 192 by 192 × 128 INT8 matrix
+        multiply. <strong>Writeback</strong> follows C to memory. The 64 × 64 output tile and K step 64 run
+        took 3,841 simulated KPU cycles.
+      </p>
+      <p>
+        <strong>What moves:</strong> cyan marks L2 → L1 streams. Gold marks inputs and mesh hops. Violet marks
+        results. In the illustration, the signals are drawn through the glass for visibility. Arcs show
+        logical endpoints, not wired paths. A moving pulse shows progress through a recorded stream, mesh hop
+        or drain interval, not a physical packet position. DMA and block moves can include waiting, so they
+        flash only at completion. Pale arcs are guides; fading color is history. No individual processing
+        element activity is inferred.
+      </p>
+      <p>
+        <strong>What’s modeled:</strong> the DMM 2×2 deployment pairs four L3 storage tiles with four compute
+        tiles. Positions use the simulator’s estimated floorplan. In Detail, the processing grid texture
+        represents 64 × 64 elements per fabric. The package, metalwork, etched details, component heights and
+        lights are illustrations, not manufactured silicon.
+      </p>
+      <p id="sources"></p>
+      <button id="export">Save event record ↓</button>
+    </dialog>
+    <script src="viewer.js"></script>
+  </body>
+</html>
