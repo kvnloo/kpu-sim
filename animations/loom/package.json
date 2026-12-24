@@ -1,0 +1,14 @@
+{
+  "name": "kpu-digital-loom",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/player.mjs --bundle --minify --format=iife --target=es2022 --outfile=viewer.js --legal-comments=eof",
+    "dev": "esbuild src/player.mjs --bundle --format=iife --target=es2022 --outfile=viewer.js --servedir=.",
+    "test": "for f in test/*.mjs; do node $f || exit 1; done"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.11",
+    "three": "^0.180.0"
+  }
+}

@@ -1,0 +1,4 @@
+node_modules/
+tools/*.jpg
+tools/*.blend*
+tools/__pycache__/
